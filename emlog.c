@@ -148,7 +148,7 @@ static int create_einfo(const struct inode *inode, int minor,
     emlog_info_list = einfo;
 
     if (emlog_debug)
-        pr_debug("allocating resources associated with inode %ld.\n", einfo->i_ino);
+        pr_debug("allocating resources associated with inode %llu.\n", einfo->i_ino);
 
     /* pass the struct back */
     *peinfo = einfo;
@@ -177,7 +177,7 @@ static void free_einfo(struct emlog_info *einfo)
     }
 
     if (emlog_debug)
-        pr_debug("freeing resources associated with inode %ld.\n", einfo->i_ino);
+        pr_debug("freeing resources associated with inode %llu.\n", einfo->i_ino);
 
     vfree(einfo->data);
 
@@ -213,7 +213,7 @@ static int emlog_open(struct inode *inode, struct file *file)
     }
 
     if (einfo == NULL) {
-        pr_err("can not fetch einfo for inode %ld.\n", inode->i_ino);
+        pr_err("can not fetch einfo for inode %llu.\n", (u64)inode->i_ino);
         return -EIO;
     }
 
@@ -234,7 +234,7 @@ static int emlog_release(struct inode *inode, struct file *file)
 
     /* get the buffer info */
     if ((einfo = get_einfo(inode)) == NULL) {
-        pr_err("can not fetch einfo for inode %ld.\n", inode->i_ino);
+        pr_err("can not fetch einfo for inode %llu.\n", (u64)inode->i_ino);
         retval = EIO; goto out;
     }
 
@@ -327,7 +327,7 @@ static ssize_t emlog_read(struct file *file, char __user *buffer,      /* The bu
         pr_debug("\nLength: %zu\nOffset: %lld\n", length, *offset);
     /* get the metadata about this emlog */
     if ((einfo = get_einfo(file->f_path.dentry->d_inode)) == NULL) {
-        pr_err("can not fetch einfo for inode %ld.\n", (long)(file->f_path.dentry->d_inode->i_ino));
+        pr_err("can not fetch einfo for inode %llu.\n", (u64)file->f_path.dentry->d_inode->i_ino);
         return -EIO;
     }
 

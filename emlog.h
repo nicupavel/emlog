@@ -30,7 +30,7 @@
 
 struct emlog_info {
     wait_queue_head_t read_q;
-    unsigned long i_ino;        /* Inode number of this emlog buffer */
+    u64 i_ino;                  /* Inode number of this emlog buffer */
     dev_t i_rdev;               /* Device number of this emlog buffer */
     char *data;                 /* The circular buffer data */
     size_t size;                /* Size of the buffer pointed to by 'data' */
